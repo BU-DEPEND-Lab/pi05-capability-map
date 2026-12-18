@@ -600,8 +600,8 @@ const QUESTIONS = [
     why: "Does the action part look at the words directly?",
     prompts: [["same 22 instructions", "put the bowl on the stove, …"]],
     offline: "Offline analysis: no robot movement.",
-    result: [{ t: "Share of attention", rows: [["image features", 33, null, "33%"], ["start token (an attention sink)", 32, "ref", "32%"], ["its own action tokens", 25, "ref", "25%"], ["the words", 4, null, "3.8%"]] }],
-    meaning: "The words get only 3.8% of the attention on average and at most 8.8% in any layer. The start token takes much attention without carrying information (an attention sink). So the action part hardly reads the words directly. It gets the instruction through the image features, which have already absorbed the words (F2)." }
+    result: [{ t: "Share of attention (the five parts add up to 100%)", rows: [["image features (both cameras)", 33, null, "33%"], ["start token (an attention sink)", 32, "ref", "32%"], ["its own action tokens", 25, "ref", "25%"], ["the newline token after the prompt", 6, "ref", "6%"], ["the words", 4, null, "3.8%"]] }],
+    meaning: "The words get only 3.8% of the attention on average and at most 8.8% in any layer. The other 96% goes to the image features (33%), the start token (32%), the action tokens themselves (25%) and the newline token that ends the prompt (6%). The start token takes much attention without carrying information (an attention sink). So the action part hardly reads the words directly. It gets the instruction through the image features, which have already absorbed the words (F2)." }
   ] }
 ];
 
